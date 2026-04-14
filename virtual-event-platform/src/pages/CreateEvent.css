@@ -1,0 +1,417 @@
+/* ============================================================
+   CreateEvent.css — Multi-step form wizard styles
+   ============================================================ */
+
+.wiz-container {
+    max-width: 800px;
+    margin: 40px auto 100px;
+    padding: 0 20px;
+}
+
+/* Header */
+.wiz-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.wiz-title {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 8px;
+    background: linear-gradient(135deg, #fff 0%, #c4b5fd 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.wiz-subtitle {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+}
+
+/* Progress Bar */
+.wiz-progress {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 40px;
+    position: relative;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.wiz-step-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+    z-index: 2;
+    width: 60px;
+}
+
+.wiz-step-circle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(20, 20, 42, 0.8);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    font-weight: 700;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.wiz-step-item.current .wiz-step-circle {
+    border-color: #7C3AED;
+    background: rgba(124, 58, 237, 0.2);
+    color: #fff;
+    box-shadow: 0 0 15px rgba(124, 58, 237, 0.4);
+    transform: scale(1.1);
+}
+
+.wiz-step-item.active .wiz-step-circle {
+    border-color: #06B6D4;
+    background: rgba(6, 182, 212, 0.2);
+    color: #06B6D4;
+}
+
+.wiz-step-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+    transition: color 0.3s ease;
+}
+
+.wiz-step-item.current .wiz-step-label {
+    color: #fff;
+}
+
+.wiz-step-item.active .wiz-step-label {
+    color: #06B6D4;
+}
+
+.wiz-step-line {
+    flex: 1;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.1);
+    margin: 0 -20px;
+    transform: translateY(-12px);
+    z-index: 1;
+    transition: background 0.3s ease;
+}
+
+.wiz-step-line.active {
+    background: #06B6D4;
+}
+
+/* Form Card */
+.wiz-card {
+    background: rgba(20, 20, 42, 0.6);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 24px;
+    padding: 40px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Sections */
+.wiz-section-title {
+    font-size: 1.5rem;
+    color: #fff;
+    margin-bottom: 24px;
+    font-weight: 600;
+}
+
+.wiz-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.wiz-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.wiz-field.full {
+    grid-column: span 2;
+}
+
+.wiz-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+/* Inputs */
+.wiz-input,
+.wiz-select,
+.wiz-textarea {
+    width: 100%;
+    padding: 12px 16px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+.wiz-input:focus,
+.wiz-select:focus,
+.wiz-textarea:focus {
+    outline: none;
+    border-color: #7C3AED;
+    background: rgba(0, 0, 0, 0.5);
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+}
+
+/* Radio Group */
+.wiz-radio-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.wiz-radio-box {
+    position: relative;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.wiz-radio-box input {
+    position: absolute;
+    opacity: 0;
+}
+
+.wiz-radio-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.wiz-radio-content .icon {
+    font-size: 20px;
+}
+
+.wiz-radio-box.selected {
+    border-color: #06B6D4;
+    background: rgba(6, 182, 212, 0.1);
+}
+
+.wiz-radio-box.selected .wiz-radio-content {
+    color: #fff;
+}
+
+/* Upload Zone */
+.wiz-upload-zone {
+    position: relative;
+    border: 2px dashed rgba(255, 255, 255, 0.2);
+    border-radius: 16px;
+    padding: 40px 20px;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+.wiz-upload-zone:hover {
+    border-color: #7C3AED;
+    background: rgba(124, 58, 237, 0.05);
+}
+
+.wiz-upload-zone input[type="file"] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.wiz-upload-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+    opacity: 0.8;
+}
+
+.wiz-upload-text {
+    font-size: 1.1rem;
+    color: #fff;
+    margin-bottom: 8px;
+}
+
+.wiz-upload-sub {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+/* Empty State */
+.wiz-empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    border: 1px dashed rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    color: var(--text-secondary);
+}
+
+.wiz-empty-icon {
+    font-size: 40px;
+    margin-bottom: 16px;
+    opacity: 0.5;
+}
+
+/* Summary Box */
+.wiz-summary {
+    margin-top: 32px;
+    padding: 24px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.1) 0%, rgba(6, 182, 212, 0.1) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+}
+
+.wiz-summary-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    background: #10b981;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    border-radius: 99px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+}
+
+.wiz-summary-name {
+    font-size: 1.5rem;
+    color: #fff;
+    margin-bottom: 8px;
+}
+
+.wiz-summary-mode,
+.wiz-summary-date {
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+/* Divider */
+.wiz-divider {
+    grid-column: span 2;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.1);
+    margin: 16px 0;
+}
+
+/* Actions */
+.wiz-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.wiz-btn {
+    padding: 12px 24px;
+    border-radius: 99px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: none;
+}
+
+.wiz-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.wiz-btn-primary {
+    background: linear-gradient(135deg, #7C3AED 0%, #06B6D4 100%);
+    color: #fff;
+}
+
+.wiz-btn-primary:hover:not(:disabled) {
+    box-shadow: 0 4px 20px rgba(124, 58, 237, 0.4);
+    transform: translateY(-2px);
+}
+
+.wiz-btn-outline {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+}
+
+.wiz-btn-outline:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.wiz-btn-submit {
+    background: #10b981;
+    color: #fff;
+    box-shadow: 0 4px 20px rgba(16, 185, 129, 0.3);
+}
+
+.wiz-btn-submit:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(16, 185, 129, 0.5);
+}
+
+/* Animation */
+.fade-in {
+    animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsiveness */
+@media (max-width: 600px) {
+    .wiz-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .wiz-field.full,
+    .wiz-divider {
+        grid-column: span 1;
+    }
+
+    .wiz-radio-group {
+        grid-template-columns: 1fr;
+    }
+
+    .wiz-card {
+        padding: 24px;
+    }
+
+    .wiz-progress {
+        display: none;
+        /* Hide complex progress bar on small mobile, rely on logic or simple text */
+    }
+}

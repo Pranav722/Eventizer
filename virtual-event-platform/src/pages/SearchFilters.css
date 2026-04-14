@@ -1,0 +1,379 @@
+/* ============================================================
+   SEARCH PAGE & FILTERS LAYOUT
+   ============================================================ */
+
+.search-page-layout {
+    min-height: 100vh;
+    background: var(--bg-base);
+    padding-bottom: 80px;
+}
+
+/* ── Top Header ────────────────────────────────────────────── */
+.search-page-header {
+    padding: 60px 24px 40px;
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.08) 0%, rgba(6, 182, 212, 0.04) 100%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.search-page-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 24px;
+    letter-spacing: -0.5px;
+}
+
+/* Prominent Search Bar */
+.sp-search-bar {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 680px;
+    background: var(--bg-elevated);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 9999px;
+    padding: 6px 6px 6px 24px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    transition: all 0.25s ease;
+}
+
+.sp-search-bar:focus-within {
+    border-color: var(--accent-purple);
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15), 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.sp-search-icon {
+    font-size: 18px;
+    filter: grayscale(1);
+    opacity: 0.6;
+    margin-right: 12px;
+}
+
+.sp-search-bar input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #fff;
+    font-size: 16px;
+    font-family: var(--font-body);
+}
+
+.sp-btn-primary {
+    padding: 12px 28px;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, #7C3AED, #06B6D4);
+    color: #fff;
+    font-weight: 700;
+    font-size: 15px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 16px rgba(124, 58, 237, 0.3);
+}
+
+.sp-btn-primary:hover {
+    transform: scale(1.03);
+    box-shadow: 0 6px 20px rgba(124, 58, 237, 0.5);
+}
+
+.sp-btn-outline {
+    padding: 10px 24px;
+    border-radius: 9999px;
+    background: transparent;
+    color: var(--accent-purple-light);
+    font-weight: 600;
+    border: 1.5px solid rgba(124, 58, 237, 0.4);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.sp-btn-outline:hover {
+    background: rgba(124, 58, 237, 0.1);
+    border-color: #7C3AED;
+}
+
+.mt-4 {
+    margin-top: 16px;
+}
+
+/* ── Container (Sidebar + Grid) ───────────────────────────── */
+.sp-container {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 40px 32px;
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+}
+
+/* ── Sidebar Filters ──────────────────────────────────────── */
+.sp-sidebar {
+    flex: 0 0 280px;
+    position: sticky;
+    top: 90px;
+    background: rgba(20, 20, 42, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.sp-filter-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    padding-bottom: 16px;
+}
+
+.sp-filter-header h3 {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.sp-clear-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 12px;
+    cursor: pointer;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.sp-clear-btn:hover {
+    color: var(--accent-purple-light);
+}
+
+.sp-filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sp-filter-title {
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-secondary);
+}
+
+/* Select dropdowns */
+.sp-select {
+    width: 100%;
+    padding: 12px 14px;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    color: #fff;
+    font-size: 14px;
+    outline: none;
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a1a1b5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    background-size: 16px;
+    transition: all 0.2s;
+}
+
+.sp-select:focus {
+    border-color: var(--accent-purple);
+}
+
+.sp-select option {
+    background: #14142a;
+    color: #fff;
+}
+
+/* Filter Chips */
+.sp-chip-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.sp-chip {
+    padding: 8px 14px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 9999px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.sp-chip:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.sp-chip.active {
+    background: rgba(124, 58, 237, 0.15);
+    border-color: rgba(124, 58, 237, 0.5);
+    color: #c4b5fd;
+}
+
+/* Date Range */
+.sp-date-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.sp-date-input {
+    flex: 1;
+    flex-shrink: 1;
+    width: 0;
+    min-width: 0;
+    padding: 10px;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    color: #fff;
+    font-family: var(--font-body);
+    font-size: 13px;
+    outline: none;
+}
+
+.sp-date-input::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    cursor: pointer;
+}
+
+.sp-date-sep {
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+
+/* ── Main Results Area ────────────────────────────────────── */
+.sp-results-area {
+    flex: 1;
+    min-width: 0;
+}
+
+.sp-results-header {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.sp-results-stats {
+    font-size: 15px;
+    color: var(--text-secondary);
+}
+
+.sp-results-stats strong {
+    color: #fff;
+}
+
+.sp-active-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.sp-active-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(6, 182, 212, 0.1);
+    border: 1px solid rgba(6, 182, 212, 0.3);
+    color: #67e8f9;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px 4px 12px;
+    border-radius: 9999px;
+}
+
+.sp-active-chip button {
+    background: transparent;
+    border: none;
+    color: inherit;
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    opacity: 0.7;
+}
+
+.sp-active-chip button:hover {
+    opacity: 1;
+}
+
+/* ── Empty State ──────────────────────────────────────────── */
+.search-empty {
+    text-align: center;
+    padding: 80px 20px;
+    background: rgba(20, 20, 42, 0.3);
+    border: 1px dashed rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    margin-top: 20px;
+}
+
+.search-empty-icon {
+    font-size: 48px;
+    margin-bottom: 20px;
+    filter: grayscale(1);
+    opacity: 0.5;
+}
+
+.search-empty h3 {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    color: #fff;
+    margin-bottom: 8px;
+}
+
+.search-empty p {
+    color: var(--text-secondary);
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 1024px) {
+    .sp-container {
+        flex-direction: column;
+        padding: 32px 24px;
+        gap: 32px;
+    }
+
+    .sp-sidebar {
+        position: static;
+        width: 100%;
+        flex: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .search-page-header {
+        padding: 40px 16px 30px;
+    }
+
+    .sp-search-bar {
+        border-radius: 20px;
+        flex-direction: column;
+        padding: 12px;
+        gap: 12px;
+    }
+
+    .sp-search-bar input {
+        text-align: center;
+    }
+
+    .sp-btn-primary {
+        width: 100%;
+    }
+}

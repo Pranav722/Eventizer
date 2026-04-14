@@ -1,0 +1,9 @@
+/* App Wrapper — all real styles are in index.css and component stylesheets */
+.App {
+  min-height: 100vh;
+  background-color: var(--bg-base);
+}
+
+.content {
+  position: relative;
+}
